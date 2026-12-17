@@ -1,0 +1,38 @@
+name = "walkie-relay"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Team ID + bundle ID of the watch app. App Attest proves requests come from this app.
+APP_ID = "B9T2HCP8NB.com.maxbuda.walkietalkie"
+# Per-IP limits on registration traffic. Generous because phones on carrier NAT share addresses;
+# App Attest, not these limits, is what gates account creation.
+REG_PER_DAY = "20"
+CHALLENGE_PER_HOUR = "60"
+
+[[durable_objects.bindings]]
+name = "USER"
+class_name = "User"
+[[durable_objects.bindings]]
+name = "DEVICE"
+class_name = "Device"
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+[[durable_objects.bindings]]
+name = "REPORTS"
+class_name = "Reports"
+
+# Free plan only supports SQLite-backed Durable Objects.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Channel"]
+
+[[migrations]]
+tag = "v2"
+deleted_classes = ["Channel"]
+new_sqlite_classes = ["User"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Device", "Limiter", "Reports"]

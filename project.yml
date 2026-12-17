@@ -1,0 +1,26 @@
+name: WalkieTalkie
+options:
+  bundleIdPrefix: com.maxbuda
+  deploymentTarget:
+    watchOS: "26.0"
+targets:
+  WalkieTalkie:
+    type: application
+    platform: watchOS
+    sources: [WalkieTalkie]
+    entitlements:
+      path: WalkieTalkie/WalkieTalkie.entitlements
+      properties:
+        # Xcode switches this to production for TestFlight / App Store builds.
+        com.apple.developer.devicecheck.appattest-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maxbuda.walkietalkie
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Chirp
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Hold the button to talk to your friends.
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

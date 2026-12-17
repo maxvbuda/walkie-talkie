@@ -1,0 +1,8 @@
+*.xcodeproj
+node_modules/
+.DS_Store
+build/
+node_modules/
+.wrangler/
+.dev.vars
+.admin-token
